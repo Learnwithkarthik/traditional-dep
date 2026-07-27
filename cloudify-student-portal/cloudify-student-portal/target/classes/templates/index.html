@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cloudify Student Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="landing-page">
+<nav class="navbar">
+    <a class="brand" href="/">Cloudify</a>
+    <div>
+        <a class="nav-link" href="/login">Login</a>
+        <a class="button small" href="/register">Create account</a>
+    </div>
+</nav>
+
+<main class="hero">
+    <section>
+        <span class="badge">GCP VM Real-Time Demo Application</span>
+        <h1>Learn cloud skills.<br>Track your progress.</h1>
+        <p class="hero-text">
+            A production-style Spring Boot application with registration,
+            authentication, persistent storage, health checks and a student dashboard.
+        </p>
+        <div class="hero-actions">
+            <a class="button" href="/register">Start learning</a>
+            <a class="button secondary" href="/login">Student login</a>
+        </div>
+    </section>
+
+    <section class="feature-panel">
+        <div class="metric-card">
+            <strong>Secure Login</strong>
+            <span>Spring Security and BCrypt</span>
+        </div>
+        <div class="metric-card">
+            <strong>Persistent Data</strong>
+            <span>H2 file database on VM disk</span>
+        </div>
+        <div class="metric-card">
+            <strong>Cloud Ready</strong>
+            <span>Health endpoint and systemd service</span>
+        </div>
+    </section>
+</main>
+</body>
+</html>

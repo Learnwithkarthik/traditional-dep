@@ -1,0 +1,9 @@
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/StudentPortalApplication.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/config/SecurityConfig.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/controller/AuthController.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/controller/DashboardController.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/model/AppUser.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/model/LearningTask.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/repository/AppUserRepository.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/repository/LearningTaskRepository.java
+/home/karthikeyapasupula1/traditional-dep/cloudify-student-portal/cloudify-student-portal/src/main/java/com/cloudify/portal/service/CustomUserDetailsService.java

@@ -1,0 +1,9 @@
+com/cloudify/portal/config/SecurityConfig.class
+com/cloudify/portal/service/CustomUserDetailsService.class
+com/cloudify/portal/StudentPortalApplication.class
+com/cloudify/portal/model/LearningTask.class
+com/cloudify/portal/repository/LearningTaskRepository.class
+com/cloudify/portal/controller/AuthController.class
+com/cloudify/portal/repository/AppUserRepository.class
+com/cloudify/portal/model/AppUser.class
+com/cloudify/portal/controller/DashboardController.class
