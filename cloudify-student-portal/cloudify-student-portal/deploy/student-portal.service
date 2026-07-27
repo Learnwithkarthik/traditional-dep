@@ -1,0 +1,17 @@
+[Unit]
+Description=Cloudify Student Portal
+After=network.target
+
+[Service]
+User=studentportal
+Group=studentportal
+WorkingDirectory=/opt/student-portal
+ExecStart=/usr/bin/java -jar /opt/student-portal/student-portal.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+Environment=PORT=8080
+Environment=DB_PASSWORD=
+
+[Install]
+WantedBy=multi-user.target

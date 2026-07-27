@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Cloudify</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard-page">
+<nav class="navbar dashboard-nav">
+    <a class="brand" href="/dashboard">Cloudify</a>
+    <div class="user-menu">
+        <span th:text="${user.fullName}">Student</span>
+        <form method="post" th:action="@{/logout}">
+            <button class="link-button" type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+    <header class="dashboard-header">
+        <div>
+            <span class="badge">Student Workspace</span>
+            <h1 th:text="'Hello, ' + ${user.fullName} + '!'">Hello!</h1>
+            <p>Manage your learning activities and track completion.</p>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Pending tasks</span>
+            <strong th:text="${pendingCount}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Completed tasks</span>
+            <strong th:text="${completedCount}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Application status</span>
+            <strong class="status-online">Online</strong>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="panel">
+            <h2>Add learning task</h2>
+            <form method="post" th:action="@{/tasks}" th:object="${newTask}">
+                <label>Task title</label>
+                <input type="text" th:field="*{title}"
+                       placeholder="Example: Complete Docker networking lab" required>
+                <small class="field-error" th:errors="*{title}"></small>
+
+                <label>Description</label>
+                <textarea th:field="*{description}" rows="5"
+                          placeholder="Add commands, goals or notes"></textarea>
+
+                <button class="button full" type="submit">Add task</button>
+            </form>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <h2>Your tasks</h2>
+                <span th:text="${tasks.size() + ' total'}">0 total</span>
+            </div>
+
+            <div class="empty-state" th:if="${tasks.isEmpty()}">
+                No tasks yet. Add your first learning task.
+            </div>
+
+            <div class="task-list">
+                <div class="task-item" th:each="task : ${tasks}"
+                     th:classappend="${task.completed} ? ' completed' : ''">
+                    <div class="task-content">
+                        <h3 th:text="${task.title}">Task</h3>
+                        <p th:text="${task.description}">Description</p>
+                        <small th:text="${#temporals.format(task.createdAt, 'dd MMM yyyy, HH:mm')}">
+                            Date
+                        </small>
+                    </div>
+
+                    <div class="task-actions">
+                        <form method="post"
+                              th:action="@{/tasks/{id}/toggle(id=${task.id})}">
+                            <button class="action-button" type="submit"
+                                    th:text="${task.completed} ? 'Reopen' : 'Complete'">
+                                Complete
+                            </button>
+                        </form>
+                        <form method="post"
+                              th:action="@{/tasks/{id}/delete(id=${task.id})}">
+                            <button class="action-button danger" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

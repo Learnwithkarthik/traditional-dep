@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Cloudify</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <a class="brand center" href="/">Cloudify</a>
+    <h1>Welcome back</h1>
+    <p>Sign in to open your student dashboard.</p>
+
+    <div class="alert success" th:if="${param.registered}">
+        Registration successful. Please log in.
+    </div>
+    <div class="alert success" th:if="${param.logout}">
+        You have been logged out.
+    </div>
+    <div class="alert error" th:if="${param.error}">
+        Invalid email or password.
+    </div>
+
+    <form method="post" th:action="@{/login}">
+        <label>Email address</label>
+        <input type="email" name="username" placeholder="student@example.com" required autofocus>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button class="button full" type="submit">Login</button>
+    </form>
+
+    <p class="form-footer">New student? <a href="/register">Create an account</a></p>
+</div>
+</body>
+</html>

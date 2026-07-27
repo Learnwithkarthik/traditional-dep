@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | Cloudify</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <a class="brand center" href="/">Cloudify</a>
+    <h1>Create account</h1>
+    <p>Register and start managing your learning tasks.</p>
+
+    <form method="post" th:action="@{/register}" th:object="${user}">
+        <label>Full name</label>
+        <input type="text" th:field="*{fullName}" placeholder="Your full name" required>
+        <small class="field-error" th:errors="*{fullName}"></small>
+
+        <label>Email address</label>
+        <input type="email" th:field="*{email}" placeholder="student@example.com" required>
+        <small class="field-error" th:errors="*{email}"></small>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" minlength="6"
+               placeholder="Minimum 6 characters" required>
+        <small class="field-error" th:errors="*{password}"></small>
+
+        <button class="button full" type="submit">Create account</button>
+    </form>
+
+    <p class="form-footer">Already registered? <a href="/login">Login</a></p>
+</div>
+</body>
+</html>
